@@ -342,7 +342,7 @@ impl From<ParameterValue> for RmwParameterValue {
             },
             ParameterValue::String(v) => RmwParameterValue {
                 type_: ParameterType::PARAMETER_STRING,
-                string_value: v.into(),
+                string_value: rosidl_runtime_rs::String::from(v.as_ref()),
                 ..Default::default()
             },
             ParameterValue::ByteArray(v) => RmwParameterValue {
@@ -367,7 +367,10 @@ impl From<ParameterValue> for RmwParameterValue {
             },
             ParameterValue::StringArray(v) => RmwParameterValue {
                 type_: ParameterType::PARAMETER_STRING_ARRAY,
-                string_array_value: v.iter().map(|v| v.clone().into()).collect(),
+                string_array_value: v
+                    .iter()
+                    .map(|s| rosidl_runtime_rs::String::from(s.as_ref()))
+                    .collect(),
                 ..Default::default()
             },
         }
