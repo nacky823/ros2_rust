@@ -51,8 +51,12 @@ fn describe_parameters(
                     ParameterDescriptor {
                         name: name.into(),
                         type_: Default::default(),
-                        description: storage.options.description.clone().into(),
-                        additional_constraints: storage.options.constraints.clone().into(),
+                        description: rosidl_runtime_rs::String::from(
+                            storage.options.description.as_ref()
+                        ),
+                        additional_constraints: rosidl_runtime_rs::String::from(
+                            storage.options.constraints.as_ref()
+                        ),
                         dynamic_typing: matches!(storage.kind, ParameterKind::Dynamic),
                         read_only: matches!(storage.value, DeclaredValue::ReadOnly(_)),
                         floating_point_range,
@@ -133,7 +137,8 @@ fn list_parameters(req: ListParameters_Request, map: &ParameterMap) -> ListParam
         .storage
         .keys()
         .filter_map(|name| {
-            let name: rosidl_runtime_rs::String = name.clone().into();
+            let name: rosidl_runtime_rs::String =
+                rosidl_runtime_rs::String::from(name.as_ref());
             if req.prefixes.len() == 0 && check_parameter_name_depth(&name[..]) {
                 return Some(name);
             }
